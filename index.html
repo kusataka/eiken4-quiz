@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>英検4級 4択クイズ</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">英検4級</p>
+        <h1>4択クイズ</h1>
+      </div>
+      <div class="score">
+        <span id="doneCount">0</span>
+        <small>/ <span id="totalCount">0</span></small>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="出題設定">
+      <label>
+        <span>単元</span>
+        <select id="unitSelect"></select>
+      </label>
+      <label>
+        <span>難易度</span>
+        <select id="levelSelect"></select>
+      </label>
+      <div class="segmented" role="group" aria-label="出題モード">
+        <button id="modeAll" class="active" type="button">全部</button>
+        <button id="modeMiss" type="button">復習</button>
+      </div>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <div class="meta">
+        <span id="unitBadge"></span>
+        <span id="levelBadge"></span>
+      </div>
+      <p id="question" class="question"></p>
+      <div id="choices" class="choices" role="group" aria-label="選択肢"></div>
+      <div id="resultPanel" class="result-panel" hidden>
+        <p id="result" class="result"></p>
+        <p id="answer" class="answer"></p>
+        <p id="note" class="note"></p>
+      </div>
+    </section>
+
+    <section class="actions" aria-label="次の操作">
+      <button id="nextButton" class="primary" type="button" disabled>次の問題</button>
+    </section>
+
+    <section class="mini">
+      <button id="shuffleButton" type="button">シャッフル</button>
+      <button id="resetButton" type="button">記録リセット</button>
+    </section>
+  </main>
+
+  <script src="./questions.js"></script>
+  <script src="./choices.js"></script>
+  <script src="./eiken-extra.js"></script>
+  <script src="./quiz-core.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
